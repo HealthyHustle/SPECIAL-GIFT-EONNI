@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special Gift for Eonni Febry</title>
+    <meta name="description"
+        content="Kado digital interaktif spesial untuk Eonni Febry. Terima kasih atas dedikasi dan kenangan indah selama 3 bulan di Duta Inspirasi Indonesia.">
+
+    <!-- Google Fonts: Playfair Display for elegant serif titles, Quicksand for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome icons for buttons and UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Canvas for premium background particle animations (flowers, stars, hearts) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient background light glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Music Control (Top Right) -->
+    <div class="music-control" id="music-btn" title="Toggle Music">
+        <div class="music-icon-wrapper">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="visualizer">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+
+    <!-- Hidden audio element for custom MP3 option -->
+    <audio id="bg-music" loop src="music.mp3"></audio>
+
+    <!-- Main Container -->
+    <main class="slides-container">
+
+        <!-- SLIDE 1 – OPENING -->
+        <section class="slide active" id="slide-1">
+            <div class="slide-content-wrapper">
+                <!-- Large aesthetic central flower graphic -->
+                <div class="blooming-flower-container">
+                    <svg class="blooming-flower" viewBox="0 0 100 100">
+                        <!-- Outer Petals -->
+                        <g class="petals-outer">
+                            <path d="M 50 15 C 38 15 38 35 50 35 C 62 35 62 15 50 15 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 50 85 C 38 85 38 65 50 65 C 62 65 62 85 50 85 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 15 50 C 15 38 35 38 35 50 C 35 62 15 62 15 50 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 85 50 C 85 38 65 38 65 50 C 65 62 85 62 85 50 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 25 25 C 18 34 32 44 39 37 C 46 30 32 16 25 25 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 75 75 C 68 84 82 94 89 87 C 96 80 82 66 75 75 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 25 75 C 18 66 32 56 39 63 C 46 70 32 84 25 75 Z" fill="#ffd3e0" opacity="0.8" />
+                            <path d="M 75 25 C 68 16 82 6 89 13 C 96 20 82 34 75 25 Z" fill="#ffd3e0" opacity="0.8" />
+                        </g>
+                        <!-- Inner Petals -->
+                        <g class="petals-inner">
+                            <path d="M 50 25 C 42 25 42 40 50 40 C 58 40 58 25 50 25 Z" fill="#e8d5f5" opacity="0.9" />
+                            <path d="M 50 75 C 42 75 42 60 50 60 C 58 60 58 75 50 75 Z" fill="#e8d5f5" opacity="0.9" />
+                            <path d="M 25 50 C 25 42 40 42 40 50 C 40 58 25 58 25 50 Z" fill="#e8d5f5" opacity="0.9" />
+                            <path d="M 75 50 C 75 42 60 42 60 50 C 60 58 75 58 75 50 Z" fill="#e8d5f5" opacity="0.9" />
+                        </g>
+                        <!-- Center Core -->
+                        <circle cx="50" cy="50" r="10" fill="#fff9db" />
+                        <circle cx="50" cy="50" r="7" fill="#ffe066" />
+                    </svg>
+                    <div class="flower-glow"></div>
+                </div>
+
+                <div class="text-container">
+                    <h1 class="main-title">Special Gift</h1>
+                    <h2 class="sub-title hidden">Terima Kasih Eonni Febry</h2>
+                </div>
+            </div>
+
+            <div class="nav-container">
+                <button class="btn-nav btn-next" data-next="2">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 – PESAN PRIBADI -->
+        <section class="slide" id="slide-2">
+            <div class="slide-content-wrapper card-container">
+                <div class="message-card">
+                    <div class="card-flower-decor top-left">🌸</div>
+                    <div class="card-flower-decor bottom-right">🌸</div>
+
+                    <h2 class="card-title">Pesan Untuk Eonni</h2>
+
+                    <div class="typing-container">
+                        <p id="typing-text" class="message-text"></p><span class="cursor">|</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-container">
+                <button class="btn-nav btn-back" data-prev="1"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-nav btn-next" data-next="3">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 – GALERI KENANGAN -->
+        <section class="slide" id="slide-3">
+            <div class="slide-content-wrapper gallery-wrapper">
+                <h2 class="gallery-title">Galeri Kenangan</h2>
+
+                <div class="photos-grid">
+                    <!-- Photo 1 Container -->
+                    <div class="photo-frame-container frame-1">
+                        <div class="elegant-frame">
+                            <div class="photo-inner">
+                                <img src="1.jpeg" alt="Kenangan Eonni Febry 1" class="gallery-img">
+                            </div>
+                            <div class="frame-label">Duta Inspirasi Indonesia</div>
+                        </div>
+                    </div>
+
+                    <!-- Photo 2 Container -->
+                    <div class="photo-frame-container frame-2">
+                        <div class="elegant-frame">
+                            <div class="photo-inner">
+                                <img src="2.jpeg" alt="Kenangan Eonni Febry 2" class="gallery-img">
+                            </div>
+                            <div class="frame-label">Batch 20 ❤️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-container">
+                <button class="btn-nav btn-back" data-prev="2"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-nav btn-next" data-next="4">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 – SPECIAL ENDING -->
+        <section class="slide" id="slide-4">
+            <div class="slide-content-wrapper ending-wrapper">
+                <div class="ending-shapes">
+                    <div class="glowing-heart-wrapper">
+                        <i class="fas fa-heart glowing-heart"></i>
+                    </div>
+                </div>
+
+                <div class="ending-text-container">
+                    <h1 class="cinematic-title">I LOVE YOU</h1>
+                    <p class="final-thankyou">Thank You For Everything, Eonni Febry ❤️</p>
+                </div>
+            </div>
+
+            <div class="nav-container">
+                <button class="btn-nav btn-back" data-prev="3"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+
+</html>
